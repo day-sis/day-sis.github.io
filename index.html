@@ -1,40 +1,132 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>나를 소개합니다</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
-      max-width: 600px;
-      margin: 80px auto;
-      background: white;
-      padding: 40px;
-      border-radius: 12px;
-      box-shadow: 0 10px rgba(0,0,0,0.1);
-      text-align: center;
-    }
-    h1 {
-      margin-bottom: 10px;
-    }
-    p {
-      line-height: 1.6;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 개인 웹사이트</title>
+    <style>
+        /* 간단한 사이트 디자인을 위한 기초 CSS */
+        body { font-family: 'Malgun Gothic', sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f9f9f9; }
+        header { background: #333; color: #fff; padding: 1rem; text-align: center; }
+        nav { display: flex; justify-content: center; background: #444; }
+        nav a { color: white; padding: 14px 20px; text-decoration: none; text-align: center; }
+        nav a:hover { background: #555; }
+        .container { padding: 20px; max-width: 1000px; margin: auto; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        section { display: none; margin-bottom: 40px; padding-top: 20px; }
+        /* 초기 화면에서 홈 섹션만 보이도록 설정 */
+        #home { display: block; }
+        .timeline-item, .guestbook-entry { border-left: 3px solid #333; padding-left: 15px; margin-bottom: 15px; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .gallery img { width: 100%; height: auto; border-radius: 8px; }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <h1>안녕하세요 👋</h1>
-    <p>저는 jbs371입니다.</p>
-    <p>이곳은 저를 소개하는 개인 홈페이지입니다.</p>
-    <p>관심사: 개발, 공부, 기록</p>
-    <p>이메일: example@email.com</p>
-  </div>
+
+    <header>
+        <h1>Welcome to My Space ✨</h1>
+    </header>
+
+    <nav>
+        <a href="#home" onclick="showSection('home')">홈</a>
+        <a href="#about" onclick="showSection('about')">소개</a>
+        <a href="#timeline" onclick="showSection('timeline')">타임라인</a>
+        <a href="#photozone" onclick="showSection('photozone')">포토존</a>
+        <a href="#playlist" onclick="showSection('playlist')">플레이리스트</a>
+        <a href="#guestbook" onclick="showSection('guestbook') font-weight: bold;" >방명록</a>
+    </nav>
+
+    <div class="container">
+        
+        <section id="home">
+            <h2>🏠 홈</h2>
+            <p>안녕하세요! 저의 개인 웹페이지에 오신 것을 환영합니다.</p>
+            <p>상단 메뉴를 클릭해서 저에 대한 다양한 이야기들을 구경해보세요.</p>
+        </section>
+
+        <section id="about">
+            <h2>👤 나를 소개합니다</h2>
+            <p>이름: 홍길동</p>
+            <p>좋아하는 것: 웹 서핑, 커피 마시기, 코딩하기</p>
+            <p>한 줄 소개: 매일 조금씩 성장하고 있는 웹 초보자입니다. 반갑습니다!</p>
+        </section>
+
+        <section id="timeline">
+            <h2>📅 타임라인</h2>
+            <div class="timeline-item">
+                <strong>2026.06</strong> - 나만의 개인 웹사이트 제작 시작!
+            </div>
+            <div class="timeline-item">
+                <strong>2026.03</strong> - HTML / CSS 기초 공부 완료
+            </div>
+            <div class="timeline-item">
+                <strong>2025.12</strong> - 새로운 취미로 웹 개발 도전 결정
+            </div>
+        </section>
+
+        <section id="photozone">
+            <h2>📸 포토존</h2>
+            <p>추억이 담긴 사진들을 공유하는 공간입니다.</p>
+            <div class="gallery">
+                <img src="https://via.placeholder.com/200" alt="추억 사진 1">
+                <img src="https://via.placeholder.com/200" alt="추억 사진 2">
+                <img src="https://via.placeholder.com/200" alt="추억 사진 3">
+            </div>
+        </section>
+
+        <section id="playlist">
+            <h2>🎵 플레이리스트</h2>
+            <p>요즘 자주 듣는 노래 목록입니다.</p>
+            <ul>
+                <li>노래 제목 1 - 아티스트 A</li>
+                <li>노래 제목 2 - 아티스트 B</li>
+                <li>노래 제목 3 - 아티스트 C</li>
+            </ul>
+        </section>
+
+        <section id="guestbook">
+            <h2>📝 방명록</h2>
+            <form onsubmit="addMessage(event)">
+                <input type="text" id="guestName" placeholder="이름" required><br><br>
+                <textarea id="guestContent" placeholder="방명록을 남겨주세요" rows="4" cols="40" required></textarea><br><br>
+                <button type="submit">등록하기</button>
+            </form>
+            <hr>
+            <div id="guestbook-list">
+                <div class="guestbook-entry">
+                    <strong>방문자1:</strong> 홈페이지 너무 예쁘네요! 자주 놀러올게요.
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // 메뉴 클릭 시 해당하는 섹션만 보여주는 함수
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(sectionId).style.display = 'block';
+        }
+
+        // 방명록 임시 등록 함수 (새로고침하면 사라집니다)
+        function addMessage(event) {
+            event.preventDefault();
+            const name = document.getElementById('guestName').value;
+            const content = document.getElementById('guestContent').value;
+            
+            const list = document.getElementById('guestbook-list');
+            const newEntry = document.createElement('div');
+            newEntry.className = 'guestbook-entry';
+            newEntry.innerHTML = `<strong>${name}:</strong> ${content}`;
+            
+            list.insertBefore(newEntry, list.firstChild);
+            
+            // 입력창 비우기
+            document.getElementById('guestName').value = '';
+            document.getElementById('guestContent').value = '';
+        }
+    </script>
 </body>
 </html>
-출처: https://recording-it.tistory.com/127 [나를 위한 꾸준한 기록 - 다시개발:티스토리]
